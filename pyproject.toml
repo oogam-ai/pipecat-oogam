@@ -1,0 +1,64 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pipecat-oogam"
+dynamic = ["version"]
+description = "Oogam speech services for Pipecat — streaming STT with client-driven turn finalize, streaming TTS, and Sutra — for 27 Indian languages and English."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Dwet Labs", email = "support@oogam.ai" }]
+keywords = ["pipecat", "oogam", "naad", "sutra", "stt", "tts", "voice-agent", "indian-languages"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+# Built and tested against Pipecat 1.16. The 2.0 line has announced removals,
+# so it is excluded until it is tested.
+dependencies = ["pipecat-ai>=1.16,<2", "aiohttp>=3.9", "websockets>=13", "numpy>=1.26"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.23"]
+
+[project.urls]
+Homepage = "https://oogam.ai/integrations/pipecat"
+Documentation = "https://oogam.ai/docs/streaming-stt"
+Repository = "https://github.com/oogam-ai/pipecat-oogam"
+Issues = "https://github.com/oogam-ai/pipecat-oogam/issues"
+Changelog = "https://github.com/oogam-ai/pipecat-oogam/blob/main/CHANGELOG.md"
+
+[tool.hatch.version]
+path = "src/pipecat_oogam/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pipecat_oogam"]
+
+# Source distribution: the package, its unit tests and the example agent.
+[tool.hatch.build.targets.sdist]
+only-include = [
+    "src",
+    "tests/test_languages.py",
+    "tests/test_llm.py",
+    "tests/test_scripts.py",
+    "tests/test_stt.py",
+    "tests/test_tts.py",
+    "tests/test_turns.py",
+    "examples/voice_agent.py",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
