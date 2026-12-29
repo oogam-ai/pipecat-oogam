@@ -2,7 +2,7 @@
 
 ## 0.2.3 — not released yet
 
-Ready for the public repository. The services work as in 0.2.2.
+Ready for the public repository. Apart from the language change below, the services work as in 0.2.2.
 
 - The example agent and the README no longer use calls that Pipecat removes in
   2.0: `WorkerRunner` instead of `PipelineRunner`, and `system_instruction` on the
@@ -10,6 +10,9 @@ Ready for the public repository. The services work as in 0.2.2.
 - README: which language changes `auto_switch` follows today. Hindi and English
   are both understood without a switch; Hindi to Tamil, Bengali and Marathi is
   not followed any more.
+- After an automatic language change, `OogamSTTService` keeps the new language: a
+  reconnect stays in it, and asking for the first language again works.
+- The example agent uses feminine Hindi forms, to match its voice.
 - `OogamTTSService` can also be imported as `OogamHttpTTSService`, the name
   Pipecat's convention gives a TTS over HTTP.
 - The support address is support@oogam.ai.
