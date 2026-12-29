@@ -460,6 +460,11 @@ class OogamSTTService(WebsocketSTTService):
             logger.trace(f"{self} finalize ack {data}")
         elif kind == "language_changed":
             logger.info(f"{self} language {data.get('from')} -> {data.get('to')} ({data.get('reason')})")
+            # Oogam moved by itself: keep the new language, so a reconnect stays in
+            # it and a later request for the old one counts as a change. A change
+            # the pipeline asked for is already in the settings.
+            if data.get("to") and data.get("reason") != "client":
+                self._settings.language = data["to"]
             await self._call_event_handler(
                 "on_language_changed", data.get("from"), data.get("to"), data.get("reason")
             )
