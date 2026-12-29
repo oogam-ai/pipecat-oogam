@@ -127,6 +127,30 @@ async def test_a_recut_with_nothing_new_pushes_nothing():
 # ── against the real gateway ──────────────────────────────────────────────
 
 
+async def test_an_automatic_switch_is_kept_for_a_reconnect_and_can_be_undone():
+    stt = OogamSTTService(
+        api_key="sk-setu-test",
+        settings=OogamSTTService.Settings(language=Language.TA, auto_switch=True),
+    )
+    sent = []
+
+    async def send(obj):
+        sent.append(obj)
+
+    stt._send_json = send
+    stt._is_websocket_open = lambda: True
+
+    await stt._handle_message({"type": "language_changed", "from": "ta", "to": "en-IN", "reason": "auto"})
+    assert "language=en-IN" in stt._build_url()
+
+    await stt._update_settings(OogamSTTService.Settings(language=Language.TA))
+    assert sent == [{"type": "set_lang", "value": "ta"}]
+
+    # The answer to our own request must not overwrite a newer one.
+    await stt._handle_message({"type": "language_changed", "from": "en-IN", "to": "hi", "reason": "client"})
+    assert "language=ta" in stt._build_url()
+
+
 @needs_stack
 async def test_vad_stop_finalizes_and_a_final_transcript_arrives():
     s = _stack()
