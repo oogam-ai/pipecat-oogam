@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.3 — not released yet
+## 0.2.3 — 2026-12-29
 
 Ready for the public repository. Apart from the language change below, the services work as in 0.2.2.
 
