@@ -212,7 +212,7 @@ What the services do with a refusal:
 
 | Refusal | Speech | Sutra | Speech to text |
 |---|---|---|---|
-| `429` (too many) | The sentence is not spoken. It reaches the pipeline as an `ErrorFrame` with the category `rate_limit`, and the agent goes on with the next one. | Tried again after `Retry-After`, up to twice, then an `ErrorFrame`. | Tried again by itself. |
+| `429` (too many) | The sentence is not spoken. It reaches the pipeline as an `ErrorFrame` with the category `rate_limit`, and the agent goes on with the next one. | Tried again after `Retry-After`, up to twice, then an `ErrorFrame`. | Tried again by itself, up to three times with a growing delay. If all three fail, an `ErrorFrame`, and the service stops. |
 | `402` (money) | The sentence is not spoken, category `quota`. After three silent replies in a row Pipecat stops using the service. | An `ErrorFrame` with the category `quota`, not tried again. | An `ErrorFrame`, and the service stops. |
 
 A `402` comes when the wallet is empty, and also when it holds less than the
